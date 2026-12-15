@@ -61,6 +61,7 @@ const rooms=[
 ];
 const KEY='varesh_demo_v3';
 let state=load(),room=0,card=[],drawn=[],timer=null,playing=false,roomCards=Array(8).fill(0),boughtByRoom=Array(8).fill(0),freeByRoom=Array(8).fill(0),normalGames=0,specialGames=0,normalUsed=0,specialUsed=0,wins=[],finance=[],messages=[];
+if(state.wheelVersion!==2){state.normalGames=0;state.specialGames=0;state.normalWheelUsedAt=0;state.specialWheelUsedAt=0;state.wheelVersion=2;}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{balance:0,username:'',phone:'',wins:[],finance:[],messages:[],boughtByRoom:Array(8).fill(0),freeByRoom:Array(8).fill(0),normalGames:0,specialGames:0,normalWheelUsedAt:0,specialWheelUsedAt:0};}catch(e){return {balance:0,wins:[],finance:[],messages:[],boughtByRoom:Array(8).fill(0),freeByRoom:Array(8).fill(0),normalGames:0,specialGames:0,normalUsed:0,specialUsed:0};}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 const fa=n=>new Intl.NumberFormat('fa-IR').format(Math.round(n||0));
